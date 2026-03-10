@@ -1,0 +1,10 @@
+{
+  "id": "onyx-shell",
+  "name": "Onyx Terminal Shell",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Embedded terminal for Obsidian — powered by Ghostty's VT parser and Canvas renderer with native Ghostty config integration.",
+  "author": "David Mat",
+  "authorUrl": "https://github.com/davidmat",
+  "isDesktopOnly": true
+}

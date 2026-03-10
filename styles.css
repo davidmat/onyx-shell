@@ -1,0 +1,69 @@
+/* ── Onyx Terminal View ────────────────────────────────── */
+
+/*
+ * Structure:
+ *   .onyx-terminal-container   (outer: fills pane, secondary bg)
+ *     .onyx-terminal-inner     (inner: padding + rounded clip)
+ *       canvas                    (rendered by ghostty-web)
+ *
+ * The inner div carries padding so FitAddon calculates cols/rows
+ * from the reduced client area — the text never touches the edges.
+ */
+
+.onyx-terminal-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: var(--background-secondary);
+  padding: 18px 20px !important;
+}
+
+.onyx-terminal-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  /* Rounded clip — both the div and canvas need the radius for
+     the clipping to actually bite through the canvas paint. */
+  border-radius: var(--radius-m, 6px);
+  overflow: hidden;
+  /* No padding here — FitAddon measures clientWidth/Height which
+     includes padding, causing a column-count mismatch. Breathing
+     room is handled by the outer container's padding instead. */
+  padding: 0;
+}
+
+/* Canvas must also carry the radius so its own paint is clipped */
+.onyx-terminal-inner canvas {
+  display: block;
+  border-radius: var(--radius-m, 6px);
+}
+
+/* Hidden textarea for IME / keyboard capture */
+.onyx-terminal-container textarea {
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ── Error state ──────────────────────────────────────── */
+.onyx-terminal-error {
+  padding: var(--size-4-6);
+  color: var(--text-error);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  white-space: pre-wrap;
+  line-height: var(--line-height-normal);
+}
+
+/* ── Tab icon ─────────────────────────────────────────── */
+.workspace-tab-header[data-type="onyx-terminal-view"] .workspace-tab-header-inner-icon svg {
+  color: var(--icon-color);
+  opacity: var(--icon-opacity);
+}

@@ -1,0 +1,27 @@
+{
+  "name": "onyx-shell",
+  "version": "0.1.0",
+  "description": "Embedded terminal plugin for Obsidian powered by Ghostty's VT parser and Canvas renderer",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davidmat/onyx-shell.git"
+  },
+  "author": "David Mat",
+  "license": "MIT",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "dev": "node esbuild.config.mjs --watch",
+    "rebuild:electron": "npx @electron/rebuild -v 37.10.2 -m ."
+  },
+  "dependencies": {
+    "ghostty-web": "^0.4.0",
+    "node-pty": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.7.2",
+    "typescript": "^5.7.0"
+  }
+}
